@@ -23,7 +23,17 @@ A compilation of builds. Hopefully someone finds this useful. Feel free to add e
 	</thead>
 	<tbody>
 		<tr>
-			<td colspan=8 align="center">No builds have been logged</td>
+			<td>0.9-UNKNOWN</td>
+			<td><code><a href="../commit/996c57c2c62201703a33a68994edcae8d4f043ae">996c57c</a></code></td>
+			<td>Success</td>
+			<td>Raspberry Pi 2 Model B</td>
+			<td>Raspbian</td>
+			<td>All Passed</td>
+			<td>22 Feb 2016</td>
+			<td>First successful build passing <code>AbstractVideoFrameEncoderTest</code></td>
+		</tr>
+		<tr>
+			<td colspan=8 align="center">End of build history</td>
 		</tr>
 	</tbody>
 </table>
