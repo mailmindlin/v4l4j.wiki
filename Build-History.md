@@ -23,7 +23,17 @@ A compilation of builds. Hopefully someone finds this useful. Feel free to add e
 	</thead>
 	<tbody>
 		<tr>
-			<td>0.9-UNKNOWN</td>
+			<td>0.9.1-alpha.1</td>
+			<td><code><a href="../commit/4daaa4cb4349bc3e710dd5c6573b14925bdb44a0">4daaa4c</a></code></td>
+			<td>Success</td>
+			<td>Raspberry Pi Model B</td>
+			<td>Raspbian</td>
+			<td>All passed</td>
+			<td>2 March 2016</td>
+			<td>MJPEG server is laggy. <a href="../issues/8">Crashes when used with Microsoft LifeCam HD-3000 (#8)</a></td>
+		</tr>
+		<tr>
+			<td>0.9-alpha.0</td>
 			<td><code><a href="../commit/2f1eb2dae648b9c6b9ff022c002ae219c11da127">2f1eb2d</a></code></td>
 			<td>Success</td>
 			<td>Raspberry Pi 2 Model B</td>
