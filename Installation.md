@@ -1,4 +1,4 @@
-# Linux
+## Linux
 
 First, you need to download the code. To do this, run
 
