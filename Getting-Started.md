@@ -102,5 +102,23 @@ Wrapping it all together, we get:
 		}
 	}
 
-**Note:** After finishing with the `FrameGrabber`, you MUST call `releaseFrameGrabber()`, especially before calllig `release()` on the VideoDevice,
+**Note:** After finishing with the `FrameGrabber`, you MUST call `releaseFrameGrabber()`, especially before callig `release()` on the VideoDevice,
 or your program will hang.
+
+## Examples
+***
+After installing, you should be able to use any of the examples provided with V4L4J. To do this, run `ant [example name]`. Elevated privileges may be required for some of the examples.
+<dl>
+<dt><code>test-fps</code></dt>
+<dd>Test the FPS of a video device</dd>
+<dt><code>test-gui</code></dt>
+<dd>Open a window, and display the video stream from a camera</dd>
+<dt><code>test-server</code></dt>
+<dd>Open a HTTP server on port `8080`. You can connect to this in your web browser (Chrome works pretty well), and see the video and control the camera.</dd>
+<dt><code>test-dual</code></dt>
+<dd>Open two windows and show the video streams from two cameras at the same time</dd>
+<dt><code>test-getsnapshot</code></dt>
+<dd>Get snapshots from a camera</dd>
+<dt><code>deviceinfo</code></dt>
+<dd>Display information about a video source</dd>
+</dl>
