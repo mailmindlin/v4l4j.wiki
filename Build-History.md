@@ -23,10 +23,20 @@ A compilation of builds. Hopefully someone finds this useful. Feel free to add e
 	</thead>
 	<tbody>
 		<tr>
+			<td>0.9.1-alpha.2</td>
+			<td><code><a href="../commit/cae58bfb45c31e4c2931fe209cd8815682b2f4ad">cae58bf</a></code></td>
+			<td>Success</td>
+			<td>Raspberry Pi 2 Model B</td>
+			<td>Raspbian</td>
+			<td>All passed</td>
+			<td>21 April 2016</td>
+			<td>Internal server failed.</td>
+		</tr>
+		<tr>
 			<td>0.9.1-alpha.1</td>
 			<td><code><a href="../commit/4daaa4cb4349bc3e710dd5c6573b14925bdb44a0">4daaa4c</a></code></td>
 			<td>Success</td>
-			<td>Raspberry Pi Model B</td>
+			<td>Raspberry Pi 2 Model B</td>
 			<td>Raspbian</td>
 			<td>All passed</td>
 			<td>2 March 2016</td>
