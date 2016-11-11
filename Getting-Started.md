@@ -32,9 +32,10 @@ A VideoDevice has two types of formats:
    - Faster to read, as no conversion takes place
    - Usually `YUYV` or `MJPEG`
  - Converted formats
-   - These are a bit slower, because conversion has to happen (However, I'm working on making it really fast)
-   - More standardized (you get to pick what you want, and be secure that you can get it).
-   - Includes `MJPEG`, `RGB`, `YUV`, `BGR`, `YVU`
+   - These are a bit slower, because conversion has to happen (but not by much)
+   - Doesn't depend on hardware capabilities (although can be accelerated in some cases)
+   - More format options
+     - Including `MJPEG`, `RGB`, `YUV`, `BGR`, and `YVU`
 
 To print out all the native formats:
 
@@ -70,11 +71,11 @@ We end with going through the frame intervals for each resolution. Each discrete
 
 			FrameInterval intervals = resolution.getInterval();
 			for (DiscreteInterval interval : intervals.getDiscreteIntervals()) {
-				float fps = ((float) interval.getDenom()) / ((float) interval.getNum());
+				float fps = ((float) interval.getNumerator()) / ((float) interval.getDenominator());
 				System.out.println("-> " + fps + " FPS");
 
 ### Converted formats
-Because there are many formats available for conversion, looping through all of them might not be ideal in your program. To detect if a format is available, `VideoDevice` has a nice method, `support___Conversion()`. For example:
+Because there are many formats available for conversion, looping through all of them might not be ideal in your program. To detect if a format is available, `VideoDevice` has a nice method, `supportXXXConversion()`. For example:
 
 	if (!device.supportJPEGConversion())
 		throw new Exception("No JPEG conversion available!");
@@ -82,13 +83,13 @@ Because there are many formats available for conversion, looping through all of 
 ## Grabbing Frames
 Now that we know what formats, resolutions, and intervals are available, we can start streaming pictures in from the camera. We do that with a `FrameGrabber`; to open it, we need at least 4 arguments:
  - **width**: the width, in pixels to capture frames in. Setting this to `V4L4JConstants.MAX_WIDTH` will request the largest available resolution.
- - **height**:
- - **channel**: the input channel, that depends on the hardware: webcams only have one (channel 0), while capture cards might have many.
+ - **height**: The height of the frames captured.
+ - **channel**: the input channel, that depends on the hardware: webcams only have one (channel 0), while capture cards might have many. If you don't know what this means, you probably want to set it to 0.
  - **std**: the video standard. Can be one of:
-   - `FrameGrabber.STANDARD_WEBCAM`
-   - `FrameGrabber.STANDARD_PAL`
-   - `FrameGrabber.STANDARD_SECAM`
-   - `FrameGrabber.STANDARD_NTSC`
+   - `FrameGrabber.STANDARD_WEBCAM` normal webcams (probably what you want)
+   - `FrameGrabber.STANDARD_PAL` [PAL](https://en.wikipedia.org/wiki/PAL) color encoding
+   - `FrameGrabber.STANDARD_SECAM` [SECAM](https://en.wikipedia.org/wiki/SECAM) color encoding
+   - `FrameGrabber.STANDARD_NTSC` [NTSC](https://en.wikipedia.org/wiki/NTSC) color encoding
 
 Wrapping it all together, we get:
 
@@ -101,9 +102,21 @@ Wrapping it all together, we get:
 			device.releaseFrameGrabber();
 		}
 	}
+	device.release();
 
-**Note:** After finishing with the `FrameGrabber`, you MUST call `releaseFrameGrabber()`, especially before callig `release()` on the VideoDevice,
-or your program will hang.
+**Note:** After finishing with the `FrameGrabber`, you MUST call `releaseFrameGrabber()`, especially before calling `release()` on the VideoDevice, or your program will hang.
+
+### Setting capture options
+Now that you have your FrameGrabber, we should tell v4l4j how to capture frames. The main thing that we want to set is the FPS to capture at. Here we're restricted to the FPS ranges that are offered by the device.
+
+**Note:** The FPS that you pass to your FrameGrabber is more of an upper bound, and YMMV based on USB speed, background processing, etc.
+
+    frameGrabber.setFrameInterval(interval.getNumerator(), interval.getDenominator());
+
+### Tuners
+[TODO: finish section]
+
+**Next:** [Using frames](Tutorial:-Using-frames)
 
 ## Examples
 ***
