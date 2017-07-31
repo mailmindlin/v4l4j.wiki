@@ -58,7 +58,7 @@ Because that was a lot, let's go through it:
 
 First, we loop through the available native formats, and print them. Note that these aren't the only formats that you can use (far from it!), but they are the ones that the video device supports without internal conversion.
 
-	for (ImageFormat format : formats.getNativeFormats()) {
+	for (ImageFormat format : formats.getNativeFormats())
 		System.out.println("Native format: " + format);
 
 Now, we loop through all the available resolutions (for the format), and print them as `WIDTHxHEIGHT`.
